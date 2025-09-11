@@ -68,12 +68,12 @@ exit /b 1
 
 echo [5/5] Verificando archivos de configuracion...
 if not exist "pom.xml" (
-    echo ❌ ERROR: Archivo pom.xml no encontrado
-    echo Asegurese de haber extraido correctamente la distribucion oficial
-    pause
-    exit /b 1
+    echo ⚠️  ADVERTENCIA: Archivo pom.xml no encontrado
+    echo Esto es normal - se agrega en el paso de fusionar mejoras del sistema
+    echo ✅ Verificacion de distribucion oficial completada
+) else (
+    echo ✅ Archivo pom.xml encontrado (mejoras del sistema ya aplicadas)
 )
-echo ✅ Archivo pom.xml encontrado
 
 echo.
 echo ========================================

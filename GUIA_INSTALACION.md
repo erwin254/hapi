@@ -42,14 +42,15 @@
 # │   ├── hapi-fhir-base-8.4.0-sources.jar
 # │   ├── hapi-fhir-server-8.4.0-sources.jar
 # │   └── otros sources JAR...
-# ├── pom.xml           (configuración Maven oficial)
 # └── otros archivos...
+# 
+# NOTA: pom.xml se agrega en el paso 3 (mejoras del sistema)
 
 # 4. VERIFICAR que existen estos archivos críticos:
-# ✅ pom.xml (versión oficial de HAPI FHIR)
 # ✅ lib/ (directorio con librerías JAR)
 # ✅ javadoc/ (directorio con documentación JAR)
 # ✅ src/ (directorio con source JAR files)
+# ✅ pom.xml (configuración Maven personalizada - se agrega en paso 3)
 ```
 
 #### Paso 2: Fusionar Mejoras del Sistema
