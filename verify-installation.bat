@@ -1,4 +1,4 @@
-@echo off
+ a pasos@echo off
 echo ========================================
 echo   Verificacion de Instalacion HAPI FHIR
 echo ========================================
@@ -66,13 +66,24 @@ exit /b 1
 
 :check_pom
 
-echo [5/5] Verificando archivos de configuracion...
+echo [5/6] Verificando archivos de configuracion...
 if not exist "pom.xml" (
     echo ⚠️  ADVERTENCIA: Archivo pom.xml no encontrado
     echo Esto es normal - se agrega en el paso de fusionar mejoras del sistema
     echo ✅ Verificacion de distribucion oficial completada
 ) else (
     echo ✅ Archivo pom.xml encontrado (mejoras del sistema ya aplicadas)
+)
+
+echo [6/6] Verificando JAR compilado...
+if not exist "target\hapi-fhir-server-1.0.0.jar" (
+    echo ⚠️  ADVERTENCIA: JAR no compilado aun
+    echo Para compilar ejecute: mvn clean package -DskipTests
+    echo O use el script: .\setup-hapi-fhir.bat
+    echo ✅ Verificacion de requisitos completada
+) else (
+    echo ✅ JAR compilado encontrado: target\hapi-fhir-server-1.0.0.jar
+    echo ✅ Sistema completamente listo para ejecutar
 )
 
 echo.
@@ -85,5 +96,8 @@ echo ✅ HAPI FHIR listo para configurar y compilar
 echo.
 echo SIGUIENTE PASO:
 echo Ejecute: .\setup-hapi-fhir.bat
+echo.
+echo O si ya esta compilado:
+echo Ejecute: java -jar target\hapi-fhir-server-1.0.0.jar
 echo.
 pause

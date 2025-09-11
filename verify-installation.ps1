@@ -92,13 +92,25 @@ if ($missingDirs.Count -gt 0) {
 }
 
 # Verificar archivos de configuracion
-Write-Host "[5/5] Verificando archivos de configuracion..." -ForegroundColor Green
+Write-Host "[5/6] Verificando archivos de configuracion..." -ForegroundColor Green
 if (-not (Test-Path "pom.xml")) {
     Write-Host "⚠️  ADVERTENCIA: Archivo pom.xml no encontrado" -ForegroundColor Yellow
     Write-Host "Esto es normal - se agrega en el paso de fusionar mejoras del sistema" -ForegroundColor Yellow
     Write-Host "✅ Verificacion de distribucion oficial completada" -ForegroundColor Green
 } else {
     Write-Host "✅ Archivo pom.xml encontrado (mejoras del sistema ya aplicadas)" -ForegroundColor Green
+}
+
+# Verificar JAR compilado
+Write-Host "[6/6] Verificando JAR compilado..." -ForegroundColor Green
+if (-not (Test-Path "target\hapi-fhir-server-1.0.0.jar")) {
+    Write-Host "⚠️  ADVERTENCIA: JAR no compilado aun" -ForegroundColor Yellow
+    Write-Host "Para compilar ejecute: mvn clean package -DskipTests" -ForegroundColor White
+    Write-Host "O use el script: .\setup-hapi-fhir.ps1" -ForegroundColor White
+    Write-Host "✅ Verificacion de requisitos completada" -ForegroundColor Green
+} else {
+    Write-Host "✅ JAR compilado encontrado: target\hapi-fhir-server-1.0.0.jar" -ForegroundColor Green
+    Write-Host "✅ Sistema completamente listo para ejecutar" -ForegroundColor Green
 }
 
 Write-Host ""
@@ -111,5 +123,8 @@ Write-Host "✅ HAPI FHIR listo para configurar y compilar" -ForegroundColor Gre
 Write-Host ""
 Write-Host "SIGUIENTE PASO:" -ForegroundColor Yellow
 Write-Host "Ejecute: .\setup-hapi-fhir.ps1" -ForegroundColor White
+Write-Host ""
+Write-Host "O si ya esta compilado:" -ForegroundColor Yellow
+Write-Host "Ejecute: java -jar target\hapi-fhir-server-1.0.0.jar" -ForegroundColor White
 Write-Host ""
 Read-Host "Presione Enter para continuar"

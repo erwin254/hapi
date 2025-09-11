@@ -1,6 +1,6 @@
 # 🏥 Servidor HAPI FHIR - Instalación Rápida
 
-## 🚀 Instalación en 6 Pasos
+## 🚀 Instalación en 7 Pasos
 
 ### Paso 1: Descargar Distribución Oficial de HAPI FHIR ⚠️ OBLIGATORIO
 ```bash
@@ -87,9 +87,19 @@ Test-Path "src\"
 .\setup-hapi-fhir.ps1
 ```
 
-### Paso 5: Ejecutar Servidor
+### Paso 5: Verificar Compilación
 ```bash
-# Opción A: Ejecutar JAR compilado
+# Verificar que el JAR se compiló correctamente
+Test-Path "target\hapi-fhir-server-1.0.0.jar"
+# Debe retornar: True
+
+# Si no existe, compilar manualmente:
+mvn clean package -DskipTests
+```
+
+### Paso 6: Ejecutar Servidor
+```bash
+# Opción A: Ejecutar JAR compilado (Recomendado para producción)
 cd C:\wamp64\www\hapi
 java -jar target\hapi-fhir-server-1.0.0.jar
 
@@ -98,10 +108,11 @@ cd C:\wamp64\www\hapi
 mvn spring-boot:run
 ```
 
-### Paso 6: Verificar Servidor
+### Paso 7: Verificar Servidor
 ```bash
 # Verificar que el servidor esté funcionando
-# Abrir navegador en: http://localhost:8080/fhir/
+# Abrir navegador en: http://localhost:8080/health
+# Debe mostrar: {"status":"UP","service":"HAPI FHIR Server"}
 ```
 
 ## 🔧 Mejoras del Sistema Incluidas
