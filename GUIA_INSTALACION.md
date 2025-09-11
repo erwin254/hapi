@@ -39,13 +39,13 @@
 # ├── javadoc\          (documentación JAR - ~278 MB)
 # ├── lib\              (librerías JAR - ~283 MB)
 # ├── src\              (código fuente de HAPI FHIR)
-# │   └── main/java/ca/uhn/fhir/jpa/demo/
-# │       └── BaseJpaRestfulServer.java  ⭐ ARCHIVO CLAVE
+# │   └── main/java/ca/uhn/fhir/jpa/starter/
+# │       └── Application.java  ⭐ ARCHIVO CLAVE
 # ├── pom.xml           (configuración Maven oficial)
 # └── otros archivos...
 
 # 4. VERIFICAR que existen estos archivos críticos:
-# ✅ src/main/java/ca/uhn/fhir/jpa/demo/BaseJpaRestfulServer.java
+# ✅ src/main/java/ca/uhn/fhir/jpa/starter/Application.java
 # ✅ src/main/resources/application.yaml
 # ✅ pom.xml (versión oficial)
 ```

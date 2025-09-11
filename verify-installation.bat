@@ -36,7 +36,7 @@ if %ERRORLEVEL% NEQ 0 (
 echo ✅ MySQL funcionando
 
 echo [4/5] Verificando distribucion oficial de HAPI FHIR...
-if not exist "src\main\java\ca\uhn\fhir\jpa\demo\BaseJpaRestfulServer.java" (
+if not exist "src\main\java\ca\uhn\fhir\jpa\starter\Application.java" (
     echo ❌ ERROR: Distribucion oficial de HAPI FHIR no encontrada
     echo.
     echo SOLUCION:
