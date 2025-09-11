@@ -72,14 +72,17 @@ application-*.yml
 # All javadoc files are available at: https://github.com/hapifhir/hapi-fhir/releases
 javadoc/
 
-# Lib files (downloaded automatically by Maven - ~283MB total, 257 files)
+# Lib files (downloaded automatically by Maven - ~283MB total, 257 files)erda que sensta
 lib/
 
-# Source files (download directly from web if needed - ~2.6MB total)
-# All source files are available at: https://github.com/hapifhir/hapi-fhir/releases
+# Source JAR files (download directly from web if needed - ~2.6MB total)
+# All source JAR files are available at: https://github.com/hapifhir/hapi-fhir/releases
 src/*.jar
 src/**/*.jar
 
 # HAPI FHIR specific large files (all downloadable from releases)
 javadoc/hapi-fhir-*-javadoc.jar
-src/
+
+# Allow Java source code but ignore compiled classes
+src/main/java/**/*.class
+src/test/java/**/*.class
