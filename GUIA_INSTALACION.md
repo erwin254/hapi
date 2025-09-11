@@ -19,21 +19,35 @@
 
 **Este método descarga e instala automáticamente HAPI FHIR 8.4.0 desde la distribución oficial de GitHub.**
 
-#### Paso 1: Descargar y Extraer Distribución Oficial
+#### Paso 1: Descargar Distribución Oficial de HAPI FHIR ⚠️ OBLIGATORIO
 ```bash
-# 1. Descargar desde GitHub releases:
+# 1. DESCARGAR desde GitHub releases (567 MB):
 # https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
+#
+# ⚠️ IMPORTANTE: Este archivo es OBLIGATORIO para que funcione el servidor
+# El repositorio actual solo contiene scripts y documentación
+# La distribución oficial contiene todo el código fuente de HAPI FHIR
 
-# 2. Extraer manualmente el archivo ZIP a:
+# 2. EXTRAER manualmente el archivo ZIP a:
 # C:\wamp64\www\hapi\
+#
+# ⚠️ NOTA: Esto reemplazará algunos archivos del proyecto actual
+# pero es necesario para tener el servidor FHIR completo
 
-# 3. Verificar que la estructura sea:
+# 3. VERIFICAR que la estructura final sea:
 # C:\wamp64\www\hapi\
-# ├── javadoc\          (documentación JAR)
-# ├── lib\              (librerías JAR)
-# ├── src\              (código fuente)
-# ├── pom.xml           (configuración Maven)
+# ├── javadoc\          (documentación JAR - ~278 MB)
+# ├── lib\              (librerías JAR - ~283 MB)
+# ├── src\              (código fuente de HAPI FHIR)
+# │   └── main/java/ca/uhn/fhir/jpa/demo/
+# │       └── BaseJpaRestfulServer.java  ⭐ ARCHIVO CLAVE
+# ├── pom.xml           (configuración Maven oficial)
 # └── otros archivos...
+
+# 4. VERIFICAR que existen estos archivos críticos:
+# ✅ src/main/java/ca/uhn/fhir/jpa/demo/BaseJpaRestfulServer.java
+# ✅ src/main/resources/application.yaml
+# ✅ pom.xml (versión oficial)
 ```
 
 #### Paso 2: Configurar MySQL (Opcional)

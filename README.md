@@ -1,36 +1,57 @@
 # 🏥 Servidor HAPI FHIR - Instalación Rápida
 
-## 🚀 Instalación en 4 Pasos
+## 🚀 Instalación en 5 Pasos
 
-### Paso 1: Descargar y Extraer Distribución Oficial ⚠️ IMPORTANTE
+### Paso 1: Descargar Distribución Oficial de HAPI FHIR ⚠️ OBLIGATORIO
 ```bash
-# 1. Descargar desde GitHub releases:
+# 1. DESCARGAR desde GitHub releases (567 MB):
 # https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
+# 
+# ⚠️ IMPORTANTE: Este archivo es OBLIGATORIO para que funcione el servidor
+# El repositorio actual solo contiene scripts y documentación
+# La distribución oficial contiene todo el código fuente de HAPI FHIR
 
-# 2. Extraer manualmente el archivo ZIP a:
+# 2. EXTRAER manualmente el archivo ZIP a:
 # C:\wamp64\www\hapi\
+# 
 # ⚠️ NOTA: Esto reemplazará algunos archivos del proyecto actual
+# pero es necesario para tener el servidor FHIR completo
 
-# 3. La estructura final debe ser:
+# 3. VERIFICAR que la estructura final sea:
 # C:\wamp64\www\hapi\
-# ├── javadoc\          (documentación JAR)
-# ├── lib\              (librerías JAR)
+# ├── javadoc\          (documentación JAR - ~278 MB)
+# ├── lib\              (librerías JAR - ~283 MB)
 # ├── src\              (código fuente de HAPI FHIR)
+# │   └── main/java/ca/uhn/fhir/jpa/demo/
+# │       └── BaseJpaRestfulServer.java  ⭐ ARCHIVO CLAVE
 # ├── pom.xml           (configuración Maven oficial)
 # └── otros archivos...
 
-# 4. Verificar que existe:
-# - src/main/java/ca/uhn/fhir/jpa/demo/BaseJpaRestfulServer.java
-# - target/ (después de compilar)
+# 4. VERIFICAR que existen estos archivos críticos:
+# ✅ src/main/java/ca/uhn/fhir/jpa/demo/BaseJpaRestfulServer.java
+# ✅ src/main/resources/application.yaml
+# ✅ pom.xml (versión oficial)
 ```
 
-### Paso 2: Configurar y Compilar
+### Paso 2: Verificar Instalación
+```bash
+# Opción A: Script automático de verificación
+.\verify-installation.bat
+
+# Opción B: Verificación manual
+Test-Path "src\main\java\ca\uhn\fhir\jpa\demo\BaseJpaRestfulServer.java"
+# Debe retornar: True
+
+# Si retorna False, no se extrajo correctamente la distribución oficial
+```
+
+### Paso 3: Configurar y Compilar
 ```bash
 # Configurar MySQL y compilar el proyecto
 .\setup-hapi-fhir.bat
 ```
 
-### Paso 3: Ejecutar Servidor
+### Paso 4: Ejecutar Servidor
 ```bash
 # Opción A: Ejecutar JAR compilado
 cd C:\wamp64\www\hapi
@@ -41,7 +62,7 @@ cd C:\wamp64\www\hapi
 mvn spring-boot:run
 ```
 
-### Paso 4: Verificar Servidor
+### Paso 5: Verificar Servidor
 ```bash
 # Verificar que el servidor esté funcionando
 # Abrir navegador en: http://localhost:8080/fhir/
@@ -66,6 +87,7 @@ Una vez iniciado el servidor:
 
 | Script | Descripción |
 |--------|-------------|
+| `verify-installation.bat` | **Verificación completa** de requisitos y distribución oficial |
 | `setup-hapi-fhir.bat` | **Configuración y compilación** (después de extraer manualmente) |
 | `setup-mysql-config.bat` | Configuración automática de MySQL |
 | `start-hapi-fhir.bat` | Inicio del servidor HAPI FHIR |

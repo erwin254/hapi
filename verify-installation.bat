@@ -1,0 +1,72 @@
+@echo off
+echo ========================================
+echo   Verificacion de Instalacion HAPI FHIR
+echo ========================================
+echo.
+
+echo [1/5] Verificando Java...
+java -version >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+    echo ❌ ERROR: Java no esta instalado o no esta en el PATH
+    echo Por favor instale Java 17 o superior
+    pause
+    exit /b 1
+)
+echo ✅ Java encontrado
+
+echo [2/5] Verificando Maven...
+mvn -version >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+    echo ❌ ERROR: Maven no esta instalado o no esta en el PATH
+    echo Por favor instale Apache Maven
+    pause
+    exit /b 1
+)
+echo ✅ Maven encontrado
+
+echo [3/5] Verificando MySQL (WAMP64)...
+"C:\wamp64\bin\mysql\mysql9.1.0\bin\mysql.exe" -u root -e "SELECT VERSION();" >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+    echo ❌ ERROR: MySQL no esta ejecutandose
+    echo Por favor inicie WAMP64 y asegurese de que MySQL este funcionando
+    echo Icono verde en la bandeja del sistema
+    pause
+    exit /b 1
+)
+echo ✅ MySQL funcionando
+
+echo [4/5] Verificando distribucion oficial de HAPI FHIR...
+if not exist "src\main\java\ca\uhn\fhir\jpa\demo\BaseJpaRestfulServer.java" (
+    echo ❌ ERROR: Distribucion oficial de HAPI FHIR no encontrada
+    echo.
+    echo SOLUCION:
+    echo 1. Descargue desde: https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
+    echo 2. Extraiga el contenido del ZIP a: C:\wamp64\www\hapi\
+    echo 3. Vuelva a ejecutar este script
+    echo.
+    pause
+    exit /b 1
+)
+echo ✅ Distribucion oficial de HAPI FHIR encontrada
+
+echo [5/5] Verificando archivos de configuracion...
+if not exist "pom.xml" (
+    echo ❌ ERROR: Archivo pom.xml no encontrado
+    echo Asegurese de haber extraido correctamente la distribucion oficial
+    pause
+    exit /b 1
+)
+echo ✅ Archivo pom.xml encontrado
+
+echo.
+echo ========================================
+echo   VERIFICACION COMPLETADA
+echo ========================================
+echo.
+echo ✅ Todos los requisitos cumplidos
+echo ✅ HAPI FHIR listo para configurar y compilar
+echo.
+echo SIGUIENTE PASO:
+echo Ejecute: .\setup-hapi-fhir.bat
+echo.
+pause
