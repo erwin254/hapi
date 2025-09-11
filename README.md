@@ -2,29 +2,44 @@
 
 ## 🚀 Instalación en 4 Pasos
 
-### Paso 1: Descargar Distribución Oficial
+### Paso 1: Descargar y Extraer Distribución Oficial
 ```bash
-# Descargar desde GitHub releases:
+# 1. Descargar desde GitHub releases:
 # https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
-# Colocar el archivo en la carpeta Downloads
+
+# 2. Extraer manualmente el archivo ZIP a:
+# C:\hapi-fhir-server\
+
+# 3. La estructura final debe ser:
+# C:\hapi-fhir-server\
+# ├── javadoc\
+# ├── lib\
+# ├── src\
+# ├── pom.xml
+# └── otros archivos...
 ```
 
-### Paso 2: Ejecutar Instalación Automática
+### Paso 2: Configurar y Compilar
 ```bash
-# Ejecutar el script de instalación
-.\install-hapi-fhir.bat
+# Configurar MySQL y compilar el proyecto
+.\setup-hapi-fhir.bat
 ```
 
-### Paso 3: Configurar MySQL (Opcional)
+### Paso 3: Ejecutar Servidor
 ```bash
-# Si quieres usar MySQL en lugar de H2
-.\setup-mysql-config.bat
+# Opción A: Ejecutar JAR compilado
+cd C:\hapi-fhir-server
+java -jar target\hapi-fhir-8.4.0-standard-distribution.jar
+
+# Opción B: Ejecutar directamente con Maven (más rápido para desarrollo)
+cd C:\hapi-fhir-server
+mvn spring-boot:run
 ```
 
-### Paso 4: Iniciar Servidor
+### Paso 4: Verificar Servidor
 ```bash
-# Iniciar el servidor HAPI FHIR
-.\start-hapi-fhir.bat
+# Verificar que el servidor esté funcionando
+# Abrir navegador en: http://localhost:8080/fhir/
 ```
 
 ## ✅ Requisitos Previos
@@ -46,7 +61,7 @@ Una vez iniciado el servidor:
 
 | Script | Descripción |
 |--------|-------------|
-| `install-hapi-fhir.bat` | Instalación automática desde distribución oficial |
+| `setup-hapi-fhir.bat` | **Configuración y compilación** (después de extraer manualmente) |
 | `setup-mysql-config.bat` | Configuración automática de MySQL |
 | `start-hapi-fhir.bat` | Inicio del servidor HAPI FHIR |
 | `test-mysql.bat` | Prueba de conexión a MySQL |

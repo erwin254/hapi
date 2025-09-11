@@ -19,29 +19,45 @@
 
 **Este método descarga e instala automáticamente HAPI FHIR 8.4.0 desde la distribución oficial de GitHub.**
 
-#### Paso 1: Descargar Distribución Oficial
+#### Paso 1: Descargar y Extraer Distribución Oficial
 ```bash
-# Descargar desde GitHub releases:
+# 1. Descargar desde GitHub releases:
 # https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
-# Colocar el archivo en la carpeta Downloads
+
+# 2. Extraer manualmente el archivo ZIP a:
+# C:\hapi-fhir-server\
+
+# 3. Verificar que la estructura sea:
+# C:\hapi-fhir-server\
+# ├── javadoc\          (documentación JAR)
+# ├── lib\              (librerías JAR)
+# ├── src\              (código fuente)
+# ├── pom.xml           (configuración Maven)
+# └── otros archivos...
 ```
 
-#### Paso 2: Ejecutar Script de Instalación
-```bash
-# Ejecutar el script de instalación automática
-.\install-hapi-fhir.bat
-```
-
-#### Paso 3: Configurar MySQL (Opcional)
+#### Paso 2: Configurar MySQL (Opcional)
 ```bash
 # Si quieres usar MySQL en lugar de H2
 .\setup-mysql-config.bat
 ```
 
-#### Paso 4: Iniciar Servidor
+#### Paso 3: Compilar y Ejecutar
 ```bash
-# Iniciar el servidor HAPI FHIR
-.\start-hapi-fhir.bat
+# Opción A: Compilar y ejecutar JAR
+cd C:\hapi-fhir-server
+mvn clean package -DskipTests
+java -jar target\hapi-fhir-8.4.0-standard-distribution.jar
+
+# Opción B: Ejecutar directamente con Maven (recomendado para desarrollo)
+cd C:\hapi-fhir-server
+mvn spring-boot:run
+```
+
+#### Paso 4: Verificar Servidor
+```bash
+# Abrir navegador en: http://localhost:8080/fhir/
+# Verificar metadatos: http://localhost:8080/fhir/metadata
 ```
 
 ### Método 2: Instalación Manual (Para Desarrolladores)
