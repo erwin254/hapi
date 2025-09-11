@@ -245,14 +245,18 @@ cd hapi
 | **Sources** | 9 archivos | ~2.6 MB | Código fuente HAPI FHIR |
 | **TOTAL** | **275 archivos** | **~563 MB** | |
 
-#### Descargar Javadoc de HAPI FHIR:
+#### Descargar Javadoc de HAPI FHIR (Opcional - Solo para Documentación):
 ```bash
+# ⚠️ IMPORTANTE: Los archivos javadoc NO son necesarios para ejecutar el servidor
+# Solo descárgalos si necesitas consultar la documentación API localmente
+
 # Crear directorio javadoc si no existe
 mkdir javadoc
 
-# Descargar todos los javadoc de HAPI FHIR v8.4.0
-# Ve a: https://github.com/hapifhir/hapi-fhir/releases/tag/v8.4.0
-# Descarga estos archivos:
+# Descargar todos los javadoc de HAPI FHIR v8.4.0 desde:
+# https://github.com/hapifhir/hapi-fhir/releases/tag/v8.4.0
+
+# Lista completa de archivos javadoc disponibles:
 # - hapi-fhir-base-8.4.0-javadoc.jar (6 MB)
 # - hapi-fhir-client-8.4.0-javadoc.jar (0.8 MB)
 # - hapi-fhir-repositories-8.4.0-javadoc.jar (0.2 MB)
@@ -262,6 +266,9 @@ mkdir javadoc
 # - hapi-fhir-structures-dstu3-8.4.0-javadoc.jar (86 MB) ⚠️ MÁS GRANDE
 # - hapi-fhir-structures-hl7org-dstu2-8.4.0-javadoc.jar (35 MB)
 # - hapi-fhir-structures-r4-8.4.0-javadoc.jar (131 MB) ⚠️ MÁS GRANDE
+
+# 💡 Alternativa: Usar documentación online en:
+# https://hapifhir.io/hapi-fhir/docs/server_jpa/introduction.html
 ```
 
 #### Descargar Sources de HAPI FHIR (Opcional):
@@ -600,10 +607,12 @@ C:\wamp64\www\hapi\
 - **Archivos temporales**: Logs y archivos de configuración local
 
 **Cómo obtenerlos:**
-1. **Librerías (257 archivos, ~283 MB)**: Maven las descarga automáticamente con `mvn clean package`
-2. **Javadoc (9 archivos, ~278 MB)**: Descargar manualmente desde GitHub releases de HAPI FHIR
-3. **Sources (9 archivos, ~2.6 MB)**: Descargar manualmente si necesitas el código fuente
-4. **Base de datos**: Se crea automáticamente al iniciar el servidor
+1. **Librerías (257 archivos, ~283 MB)**: ✅ Maven las descarga automáticamente con `mvn clean package`
+2. **Javadoc (9 archivos, ~278 MB)**: 📥 Descargar manualmente desde GitHub releases (OPCIONAL - solo para documentación local)
+3. **Sources (9 archivos, ~2.6 MB)**: 📥 Descargar manualmente si necesitas el código fuente (OPCIONAL)
+4. **Base de datos**: ✅ Se crea automáticamente al iniciar el servidor
+
+**💡 Nota importante**: Los archivos javadoc y sources NO son necesarios para ejecutar el servidor FHIR. Solo descárgalos si necesitas consultar la documentación o código fuente localmente.
 
 **⚠️ Archivos más grandes que requieren descarga manual:**
 - `hapi-fhir-structures-r4-8.4.0-javadoc.jar` (131 MB)

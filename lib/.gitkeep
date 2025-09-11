@@ -1,0 +1,3 @@
+# This file keeps the lib directory in Git
+# Library JAR files are downloaded automatically by Maven during compilation
+# No manual download required
