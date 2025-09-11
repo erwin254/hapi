@@ -1,16 +1,58 @@
 # Guía de Instalación - Servidor HAPI FHIR con MySQL y OAuth2
 
 ## Tabla de Contenidos
-1. [Requisitos del Sistema](#requisitos-del-sistema)
-2. [Verificación de Requisitos](#verificación-de-requisitos)
-3. [Instalación de Java 21](#instalación-de-java-21)
-4. [Instalación de Apache Maven](#instalación-de-apache-maven)
-5. [Instalación de MySQL (WAMP64)](#instalación-de-mysql-wamp64)
-6. [Configuración del Proyecto](#configuración-del-proyecto)
-7. [Configuración de Base de Datos](#configuración-de-base-de-datos)
-8. [Configuración de Seguridad OAuth2](#configuración-de-seguridad-oauth2)
-9. [Uso del Servidor](#uso-del-servidor)
-10. [Troubleshooting](#troubleshooting)
+1. [🚀 Instalación Rápida (Recomendada)](#-instalación-rápida-recomendada)
+2. [Requisitos del Sistema](#requisitos-del-sistema)
+3. [Verificación de Requisitos](#verificación-de-requisitos)
+4. [Instalación de Java 21](#instalación-de-java-21)
+5. [Instalación de Apache Maven](#instalación-de-apache-maven)
+6. [Instalación de MySQL (WAMP64)](#instalación-de-mysql-wamp64)
+7. [Configuración del Proyecto](#configuración-del-proyecto)
+8. [Configuración de Base de Datos](#configuración-de-base-de-datos)
+9. [Configuración de Seguridad OAuth2](#configuración-de-seguridad-oauth2)
+10. [Uso del Servidor](#uso-del-servidor)
+11. [Troubleshooting](#troubleshooting)
+
+## 🚀 Instalación Rápida (Recomendada)
+
+### Método 1: Instalación Automática con Distribución Oficial ✅ RECOMENDADO
+
+**Este método descarga e instala automáticamente HAPI FHIR 8.4.0 desde la distribución oficial de GitHub.**
+
+#### Paso 1: Descargar Distribución Oficial
+```bash
+# Descargar desde GitHub releases:
+# https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
+# Colocar el archivo en la carpeta Downloads
+```
+
+#### Paso 2: Ejecutar Script de Instalación
+```bash
+# Ejecutar el script de instalación automática
+.\install-hapi-fhir.bat
+```
+
+#### Paso 3: Configurar MySQL (Opcional)
+```bash
+# Si quieres usar MySQL en lugar de H2
+.\setup-mysql-config.bat
+```
+
+#### Paso 4: Iniciar Servidor
+```bash
+# Iniciar el servidor HAPI FHIR
+.\start-hapi-fhir.bat
+```
+
+### Método 2: Instalación Manual (Para Desarrolladores)
+
+Si prefieres configurar manualmente o necesitas personalizaciones específicas, sigue la guía completa a continuación.
+
+**URLs del Servidor (Una vez iniciado):**
+- **Servidor FHIR**: http://localhost:8080/fhir/
+- **Metadatos**: http://localhost:8080/fhir/metadata
+- **Console H2**: http://localhost:8080/h2-console (si usas H2)
+- **Health Check**: http://localhost:8080/actuator/health
 
 ## Requisitos del Sistema
 
