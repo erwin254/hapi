@@ -52,25 +52,44 @@
 # ✅ src/ (directorio con source JAR files)
 ```
 
-#### Paso 2: Configurar MySQL (Opcional)
+#### Paso 2: Fusionar Mejoras del Sistema
+```bash
+# IMPORTANTE: Después de extraer la distribución oficial,
+# este repositorio contiene mejoras adicionales que se aplican automáticamente:
+
+# 1. Archivos de configuración mejorados:
+# - src/main/resources/application.yml (configuración MySQL)
+# - src/main/java/org/hapifhir/server/ (código fuente mejorado)
+
+# 2. Scripts de instalación y configuración:
+# - setup-hapi-fhir.bat
+# - verify-installation.bat
+# - test-mysql.bat
+
+# 3. Documentación completa:
+# - README.md
+# - GUIA_INSTALACION.md
+```
+
+#### Paso 3: Configurar MySQL (Opcional)
 ```bash
 # Si quieres usar MySQL en lugar de H2
 .\setup-mysql-config.bat
 ```
 
-#### Paso 3: Compilar y Ejecutar
+#### Paso 4: Compilar y Ejecutar
 ```bash
 # Opción A: Compilar y ejecutar JAR
 cd C:\wamp64\www\hapi
 mvn clean package -DskipTests
-java -jar target\hapi-fhir-8.4.0-standard-distribution.jar
+java -jar target\hapi-fhir-server-1.0.0.jar
 
 # Opción B: Ejecutar directamente con Maven (recomendado para desarrollo)
 cd C:\wamp64\www\hapi
 mvn spring-boot:run
 ```
 
-#### Paso 4: Verificar Servidor
+#### Paso 5: Verificar Servidor
 ```bash
 # Abrir navegador en: http://localhost:8080/fhir/
 # Verificar metadatos: http://localhost:8080/fhir/metadata

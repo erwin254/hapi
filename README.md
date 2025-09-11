@@ -1,6 +1,6 @@
 # 🏥 Servidor HAPI FHIR - Instalación Rápida
 
-## 🚀 Instalación en 5 Pasos
+## 🚀 Instalación en 6 Pasos
 
 ### Paso 1: Descargar Distribución Oficial de HAPI FHIR ⚠️ OBLIGATORIO
 ```bash
@@ -50,28 +50,75 @@ Test-Path "src\"
 # Si alguno retorna False, no se extrajo correctamente la distribución oficial
 ```
 
-### Paso 3: Configurar y Compilar
+### Paso 3: Fusionar Mejoras del Sistema
+```bash
+# IMPORTANTE: Después de extraer la distribución oficial,
+# este repositorio contiene mejoras adicionales que se deben aplicar:
+
+# 1. Archivos de configuración mejorados:
+# - src/main/resources/application.yml (configuración MySQL)
+# - src/main/java/org/hapifhir/server/ (código fuente mejorado)
+
+# 2. Scripts de instalación y configuración:
+# - setup-hapi-fhir.bat
+# - verify-installation.bat
+# - test-mysql.bat
+
+# 3. Documentación completa:
+# - README.md
+# - GUIA_INSTALACION.md
+```
+
+### Paso 4: Configurar y Compilar
 ```bash
 # Configurar MySQL y compilar el proyecto
 .\setup-hapi-fhir.bat
 ```
 
-### Paso 4: Ejecutar Servidor
+### Paso 5: Ejecutar Servidor
 ```bash
 # Opción A: Ejecutar JAR compilado
 cd C:\wamp64\www\hapi
-java -jar target\hapi-fhir-8.4.0-standard-distribution.jar
+java -jar target\hapi-fhir-server-1.0.0.jar
 
 # Opción B: Ejecutar directamente con Maven (más rápido para desarrollo)
 cd C:\wamp64\www\hapi
 mvn spring-boot:run
 ```
 
-### Paso 5: Verificar Servidor
+### Paso 6: Verificar Servidor
 ```bash
 # Verificar que el servidor esté funcionando
 # Abrir navegador en: http://localhost:8080/fhir/
 ```
+
+## 🔧 Mejoras del Sistema Incluidas
+
+Este repositorio contiene **mejoras adicionales** sobre la distribución oficial de HAPI FHIR:
+
+### 🗄️ **Base de Datos MySQL**
+- ✅ Configuración automática de MySQL (WAMP64)
+- ✅ Entity JPA para persistencia de datos
+- ✅ Repository pattern para acceso a datos
+- ✅ Scripts de configuración automática
+
+### 🔐 **Seguridad OAuth2**
+- ✅ Configuración Spring Security
+- ✅ Autenticación OAuth2 para APIs
+- ✅ Endpoints protegidos y públicos
+- ✅ Scripts de prueba de seguridad
+
+### 📊 **API REST Personalizada**
+- ✅ Controladores FHIR personalizados
+- ✅ Endpoints adicionales para gestión
+- ✅ Manejo de errores mejorado
+- ✅ Respuestas en formato FHIR estándar
+
+### 🛠️ **Scripts de Automatización**
+- ✅ Verificación automática de requisitos
+- ✅ Configuración automática de MySQL
+- ✅ Compilación y ejecución automatizada
+- ✅ Pruebas de conectividad
 
 ## ✅ Requisitos Previos
 
