@@ -232,14 +232,41 @@ git clone <repository-url> hapi
 cd hapi
 ```
 
-### 2. Instalación Automática
+### 2. Descargar Archivos JAR Adicionales
+
+**⚠️ IMPORTANTE**: Algunos archivos JAR son demasiado grandes para Git y deben descargarse manualmente:
+
+#### Descargar Javadoc de HAPI FHIR:
+```bash
+# Crear directorio javadoc si no existe
+mkdir javadoc
+
+# Descargar javadoc de HAPI FHIR Structures DSTU3
+# Ve a: https://github.com/hapifhir/hapi-fhir/releases/tag/v8.4.0
+# Descarga: hapi-fhir-structures-dstu3-8.4.0-javadoc.jar
+# Coloca el archivo en: javadoc/hapi-fhir-structures-dstu3-8.4.0-javadoc.jar
+```
+
+#### Descargar Librerías Adicionales (Opcional):
+```bash
+# Crear directorio lib si no existe
+mkdir lib
+
+# Las librerías se descargarán automáticamente con Maven
+# Si necesitas librerías específicas, descárgalas desde:
+# https://mvnrepository.com/artifact/ca.uhn.hapi.fhir
+```
+
+**Nota**: Los archivos JAR grandes (javadoc, librerías) no se incluyen en el repositorio Git para mantener el tamaño del repositorio manejable. Maven descargará automáticamente las dependencias necesarias durante la compilación.
+
+### 3. Instalación Automática
 
 ```bash
 # Ejecutar script de instalación completa
 .\install.bat
 ```
 
-### 3. Instalación Manual
+### 4. Instalación Manual
 
 ```bash
 # 1. Compilar el proyecto
@@ -519,12 +546,31 @@ C:\wamp64\www\hapi\
 ├── target/
 │   └── hapi-fhir-server-1.0.0.jar       # JAR ejecutable
 ├── pom.xml                               # Dependencias Maven (MySQL + JPA)
+├── .gitignore                            # Archivos ignorados por Git
 ├── install.bat                           # Script instalación completa
 ├── start.bat                             # Script inicio servidor
 ├── test-mysql.bat                        # Script prueba conexión MySQL
 ├── GUIA_INSTALACION.md                   # Esta guía actualizada
 └── README.md                             # Documentación del proyecto
+
+# Archivos NO incluidos en Git (se descargan automáticamente):
+├── lib/                                  # Librerías JAR (descargadas por Maven)
+├── javadoc/                              # Documentación JAR (descargar manualmente)
+│   └── hapi-fhir-structures-dstu3-8.4.0-javadoc.jar
+└── data/                                 # Base de datos (creada automáticamente)
 ```
+
+### 📁 Archivos que NO están en Git
+
+**Por qué no están incluidos:**
+- **Archivos JAR grandes**: Los archivos javadoc y librerías son demasiado grandes para Git
+- **Archivos generados**: Los archivos en `target/` y `data/` se generan automáticamente
+- **Archivos temporales**: Logs y archivos de configuración local
+
+**Cómo obtenerlos:**
+1. **Librerías**: Maven las descarga automáticamente con `mvn clean package`
+2. **Javadoc**: Descargar manualmente desde GitHub releases de HAPI FHIR
+3. **Base de datos**: Se crea automáticamente al iniciar el servidor
 
 ## Troubleshooting
 
