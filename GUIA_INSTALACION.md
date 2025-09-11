@@ -890,6 +890,7 @@ java -jar target/hapi-fhir-server-1.0.0.jar
 - ✅ **JAR ejecutable** generado: `target/hapi-fhir-server-1.0.0.jar` (171MB)
 - ✅ **Persistencia MySQL** configurada y funcionando
 - ✅ **OAuth2** configurado para autenticación
+- ✅ **Archivos críticos** incluidos (application.yml, SecurityConfig.java, HealthController.java)
 
 ### Próximo Paso: Iniciar el Servidor
 ```bash

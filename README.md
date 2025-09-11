@@ -56,9 +56,11 @@ Test-Path "src\"
 # IMPORTANTE: Después de extraer la distribución oficial,
 # este repositorio contiene mejoras adicionales que se deben aplicar:
 
-# 1. Archivos de configuración mejorados:
-# - src/main/resources/application.yml (configuración MySQL)
-# - src/main/java/org/hapifhir/server/ (código fuente mejorado)
+# 1. Archivos de configuración CRÍTICOS (OBLIGATORIOS):
+# - src/main/resources/application.yml (configuración H2/MySQL)
+# - src/main/java/org/hapifhir/server/config/SecurityConfig.java (Spring Security)
+# - src/main/java/org/hapifhir/server/controller/HealthController.java (endpoints básicos)
+# - src/main/java/org/hapifhir/server/HapiFhirServerApplication.java (clase principal)
 
 # 2. Scripts de instalación y configuración:
 # - setup-hapi-fhir.bat
@@ -68,6 +70,9 @@ Test-Path "src\"
 # 3. Documentación completa:
 # - README.md
 # - GUIA_INSTALACION.md
+
+# ⚠️ NOTA: Sin estos archivos, el servidor NO funcionará
+# La distribución oficial solo contiene JARs, no código fuente
 ```
 
 ### Paso 4: Configurar y Compilar
@@ -96,6 +101,24 @@ mvn spring-boot:run
 ## 🔧 Mejoras del Sistema Incluidas
 
 Este repositorio contiene **mejoras adicionales** sobre la distribución oficial de HAPI FHIR:
+
+### 📁 **Archivos Críticos Faltantes (OBLIGATORIOS)**
+
+La distribución oficial de HAPI FHIR **NO incluye** estos archivos esenciales:
+
+| Archivo | Propósito | Estado |
+|---------|-----------|--------|
+| `src/main/resources/application.yml` | **Configuración de servidor y base de datos** | ✅ **Incluido** |
+| `src/main/java/org/hapifhir/server/config/SecurityConfig.java` | **Configuración Spring Security** | ✅ **Incluido** |
+| `src/main/java/org/hapifhir/server/controller/HealthController.java` | **Endpoints básicos (/health, /)** | ✅ **Incluido** |
+| `src/main/java/org/hapifhir/server/HapiFhirServerApplication.java` | **Clase principal de la aplicación** | ✅ **Incluido** |
+| `pom.xml` | **Configuración Maven con dependencias** | ✅ **Incluido** |
+
+**⚠️ CRÍTICO**: Sin estos archivos, el servidor **NO funcionará** porque:
+- La distribución oficial solo contiene JARs compilados
+- No incluye código fuente Java descomprimido
+- No incluye archivos de configuración
+- No incluye configuración de Spring Security
 
 ### 🗄️ **Base de Datos MySQL**
 - ✅ Configuración automática de MySQL (WAMP64)
