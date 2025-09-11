@@ -38,16 +38,18 @@
 # C:\wamp64\www\hapi\
 # ├── javadoc\          (documentación JAR - ~278 MB)
 # ├── lib\              (librerías JAR - ~283 MB)
-# ├── src\              (código fuente de HAPI FHIR)
-# │   └── main/java/ca/uhn/fhir/jpa/starter/
-# │       └── Application.java  ⭐ ARCHIVO CLAVE
+# ├── src\              (source JAR files - ~2.6 MB)
+# │   ├── hapi-fhir-base-8.4.0-sources.jar
+# │   ├── hapi-fhir-server-8.4.0-sources.jar
+# │   └── otros sources JAR...
 # ├── pom.xml           (configuración Maven oficial)
 # └── otros archivos...
 
 # 4. VERIFICAR que existen estos archivos críticos:
-# ✅ src/main/java/ca/uhn/fhir/jpa/starter/Application.java
-# ✅ src/main/resources/application.yaml
-# ✅ pom.xml (versión oficial)
+# ✅ pom.xml (versión oficial de HAPI FHIR)
+# ✅ lib/ (directorio con librerías JAR)
+# ✅ javadoc/ (directorio con documentación JAR)
+# ✅ src/ (directorio con source JAR files)
 ```
 
 #### Paso 2: Configurar MySQL (Opcional)

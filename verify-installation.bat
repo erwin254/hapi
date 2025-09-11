@@ -36,18 +36,35 @@ if %ERRORLEVEL% NEQ 0 (
 echo ✅ MySQL funcionando
 
 echo [4/5] Verificando distribucion oficial de HAPI FHIR...
-if not exist "src\main\java\ca\uhn\fhir\jpa\starter\Application.java" (
-    echo ❌ ERROR: Distribucion oficial de HAPI FHIR no encontrada
-    echo.
-    echo SOLUCION:
-    echo 1. Descargue desde: https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
-    echo 2. Extraiga el contenido del ZIP a: C:\wamp64\www\hapi\
-    echo 3. Vuelva a ejecutar este script
-    echo.
-    pause
-    exit /b 1
+if not exist "lib\" (
+    echo ❌ ERROR: Directorio lib no encontrado
+    echo La distribucion oficial de HAPI FHIR no se extrajo correctamente
+    goto :missing_distribution
+)
+if not exist "javadoc\" (
+    echo ❌ ERROR: Directorio javadoc no encontrado
+    echo La distribucion oficial de HAPI FHIR no se extrajo correctamente
+    goto :missing_distribution
+)
+if not exist "src\" (
+    echo ❌ ERROR: Directorio src no encontrado
+    echo La distribucion oficial de HAPI FHIR no se extrajo correctamente
+    goto :missing_distribution
 )
 echo ✅ Distribucion oficial de HAPI FHIR encontrada
+goto :check_pom
+
+:missing_distribution
+echo.
+echo SOLUCION:
+echo 1. Descargue desde: https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
+echo 2. Extraiga el contenido del ZIP a: C:\wamp64\www\hapi\
+echo 3. Vuelva a ejecutar este script
+echo.
+pause
+exit /b 1
+
+:check_pom
 
 echo [5/5] Verificando archivos de configuracion...
 if not exist "pom.xml" (
