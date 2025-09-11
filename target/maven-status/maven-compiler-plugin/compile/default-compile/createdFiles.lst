@@ -1,0 +1,7 @@
+org\hapifhir\server\repository\PatientRepository.class
+org\hapifhir\server\controller\FhirController.class
+org\hapifhir\server\config\SecurityConfig.class
+org\hapifhir\server\entity\Patient.class
+org\hapifhir\server\config\DatabaseConfig.class
+org\hapifhir\server\config\FhirConfig.class
+org\hapifhir\server\HapiFhirServerApplication.class
