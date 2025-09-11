@@ -77,8 +77,11 @@ Test-Path "src\"
 
 ### Paso 4: Configurar y Compilar
 ```bash
-# Configurar MySQL y compilar el proyecto
+# Opción A: Script Batch (CMD)
 .\setup-hapi-fhir.bat
+
+# Opción B: Script PowerShell (Recomendado)
+.\setup-hapi-fhir.ps1
 ```
 
 ### Paso 5: Ejecutar Servidor
@@ -164,7 +167,8 @@ Una vez iniciado el servidor:
 | Script | Descripción |
 |--------|-------------|
 | `verify-installation.bat` | **Verificación completa** de requisitos y distribución oficial |
-| `setup-hapi-fhir.bat` | **Configuración y compilación** (después de extraer manualmente) |
+| `setup-hapi-fhir.bat` | **Configuración y compilación** (CMD/Batch) |
+| `setup-hapi-fhir.ps1` | **Configuración y compilación** (PowerShell - Recomendado) |
 | `setup-mysql-config.bat` | Configuración automática de MySQL |
 | `start-hapi-fhir.bat` | Inicio del servidor HAPI FHIR |
 | `test-mysql.bat` | Prueba de conexión a MySQL |
