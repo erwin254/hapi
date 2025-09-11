@@ -4,7 +4,7 @@ echo   Iniciando Servidor HAPI FHIR
 echo ========================================
 echo.
 
-set HAPI_DIR=C:\hapi-fhir-server\hapi-fhir-8.4.0-standard-distribution
+set HAPI_DIR=C:\wamp64\www\hapi
 
 echo [1/4] Verificando directorio de HAPI FHIR...
 if not exist "%HAPI_DIR%" (

@@ -43,7 +43,7 @@ echo ✅ MySQL funcionando
 
 REM Verificar que el directorio de HAPI FHIR existe
 echo [4/5] Verificando instalacion de HAPI FHIR...
-set HAPI_DIR=C:\hapi-fhir-server
+set HAPI_DIR=C:\wamp64\www\hapi
 if not exist "%HAPI_DIR%" (
     echo ERROR: Directorio de HAPI FHIR no encontrado
     echo Por favor extraiga manualmente la distribucion oficial a:

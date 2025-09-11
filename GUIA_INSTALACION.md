@@ -25,10 +25,10 @@
 # https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
 
 # 2. Extraer manualmente el archivo ZIP a:
-# C:\hapi-fhir-server\
+# C:\wamp64\www\hapi\
 
 # 3. Verificar que la estructura sea:
-# C:\hapi-fhir-server\
+# C:\wamp64\www\hapi\
 # ├── javadoc\          (documentación JAR)
 # ├── lib\              (librerías JAR)
 # ├── src\              (código fuente)
@@ -45,12 +45,12 @@
 #### Paso 3: Compilar y Ejecutar
 ```bash
 # Opción A: Compilar y ejecutar JAR
-cd C:\hapi-fhir-server
+cd C:\wamp64\www\hapi
 mvn clean package -DskipTests
 java -jar target\hapi-fhir-8.4.0-standard-distribution.jar
 
 # Opción B: Ejecutar directamente con Maven (recomendado para desarrollo)
-cd C:\hapi-fhir-server
+cd C:\wamp64\www\hapi
 mvn spring-boot:run
 ```
 
