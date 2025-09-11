@@ -234,30 +234,62 @@ cd hapi
 
 ### 2. Descargar Archivos JAR Adicionales
 
-**⚠️ IMPORTANTE**: Algunos archivos JAR son demasiado grandes para Git y deben descargarse manualmente:
+**⚠️ IMPORTANTE**: Los archivos JAR son demasiado grandes para Git (~563 MB total) y deben descargarse manualmente:
+
+#### 📊 **Archivos JAR Excluidos del Repositorio:**
+
+| Tipo | Cantidad | Tamaño Total | Descripción |
+|------|----------|--------------|-------------|
+| **Javadoc** | 9 archivos | ~278 MB | Documentación API HAPI FHIR |
+| **Librerías** | 257 archivos | ~283 MB | Dependencias Maven |
+| **Sources** | 9 archivos | ~2.6 MB | Código fuente HAPI FHIR |
+| **TOTAL** | **275 archivos** | **~563 MB** | |
 
 #### Descargar Javadoc de HAPI FHIR:
 ```bash
 # Crear directorio javadoc si no existe
 mkdir javadoc
 
-# Descargar javadoc de HAPI FHIR Structures DSTU3
+# Descargar todos los javadoc de HAPI FHIR v8.4.0
 # Ve a: https://github.com/hapifhir/hapi-fhir/releases/tag/v8.4.0
-# Descarga: hapi-fhir-structures-dstu3-8.4.0-javadoc.jar
-# Coloca el archivo en: javadoc/hapi-fhir-structures-dstu3-8.4.0-javadoc.jar
+# Descarga estos archivos:
+# - hapi-fhir-base-8.4.0-javadoc.jar (6 MB)
+# - hapi-fhir-client-8.4.0-javadoc.jar (0.8 MB)
+# - hapi-fhir-repositories-8.4.0-javadoc.jar (0.2 MB)
+# - hapi-fhir-server-8.4.0-javadoc.jar (2.6 MB)
+# - hapi-fhir-structures-dstu2-8.4.0-javadoc.jar (16 MB)
+# - hapi-fhir-structures-dstu2.1-8.4.0-javadoc.jar (0.1 MB)
+# - hapi-fhir-structures-dstu3-8.4.0-javadoc.jar (86 MB) ⚠️ MÁS GRANDE
+# - hapi-fhir-structures-hl7org-dstu2-8.4.0-javadoc.jar (35 MB)
+# - hapi-fhir-structures-r4-8.4.0-javadoc.jar (131 MB) ⚠️ MÁS GRANDE
 ```
 
-#### Descargar Librerías Adicionales (Opcional):
+#### Descargar Sources de HAPI FHIR (Opcional):
 ```bash
-# Crear directorio lib si no existe
-mkdir lib
+# Crear directorio src si no existe
+mkdir src
 
-# Las librerías se descargarán automáticamente con Maven
-# Si necesitas librerías específicas, descárgalas desde:
-# https://mvnrepository.com/artifact/ca.uhn.hapi.fhir
+# Descargar sources de HAPI FHIR v8.4.0 (opcional, para desarrollo)
+# Archivos disponibles en: https://github.com/hapifhir/hapi-fhir/releases/tag/v8.4.0
+# - hapi-fhir-base-8.4.0-sources.jar
+# - hapi-fhir-client-8.4.0-sources.jar
+# - hapi-fhir-repositories-8.4.0-sources.jar
+# - hapi-fhir-server-8.4.0-sources.jar
+# - hapi-fhir-structures-dstu2-8.4.0-sources.jar
+# - hapi-fhir-structures-dstu2.1-8.4.0-sources.jar
+# - hapi-fhir-structures-dstu3-8.4.0-sources.jar
+# - hapi-fhir-structures-hl7org-dstu2-8.4.0-sources.jar
+# - hapi-fhir-structures-r4-8.4.0-sources.jar
 ```
 
-**Nota**: Los archivos JAR grandes (javadoc, librerías) no se incluyen en el repositorio Git para mantener el tamaño del repositorio manejable. Maven descargará automáticamente las dependencias necesarias durante la compilación.
+#### Librerías (Descarga Automática):
+```bash
+# Las 257 librerías se descargan automáticamente con Maven
+# No necesitas descargarlas manualmente
+mvn clean package -DskipTests
+```
+
+**💡 Nota**: Los archivos JAR grandes no se incluyen en el repositorio Git para mantener el tamaño del repositorio manejable. Maven descargará automáticamente las dependencias necesarias durante la compilación.
 
 ### 3. Instalación Automática
 
@@ -563,14 +595,20 @@ C:\wamp64\www\hapi\
 ### 📁 Archivos que NO están en Git
 
 **Por qué no están incluidos:**
-- **Archivos JAR grandes**: Los archivos javadoc y librerías son demasiado grandes para Git
+- **Archivos JAR grandes**: ~563 MB de archivos JAR (275 archivos)
 - **Archivos generados**: Los archivos en `target/` y `data/` se generan automáticamente
 - **Archivos temporales**: Logs y archivos de configuración local
 
 **Cómo obtenerlos:**
-1. **Librerías**: Maven las descarga automáticamente con `mvn clean package`
-2. **Javadoc**: Descargar manualmente desde GitHub releases de HAPI FHIR
-3. **Base de datos**: Se crea automáticamente al iniciar el servidor
+1. **Librerías (257 archivos, ~283 MB)**: Maven las descarga automáticamente con `mvn clean package`
+2. **Javadoc (9 archivos, ~278 MB)**: Descargar manualmente desde GitHub releases de HAPI FHIR
+3. **Sources (9 archivos, ~2.6 MB)**: Descargar manualmente si necesitas el código fuente
+4. **Base de datos**: Se crea automáticamente al iniciar el servidor
+
+**⚠️ Archivos más grandes que requieren descarga manual:**
+- `hapi-fhir-structures-r4-8.4.0-javadoc.jar` (131 MB)
+- `hapi-fhir-structures-dstu3-8.4.0-javadoc.jar` (86 MB)
+- `hapi-fhir-structures-hl7org-dstu2-8.4.0-javadoc.jar` (35 MB)
 
 ## Troubleshooting
 

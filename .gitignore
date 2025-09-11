@@ -68,12 +68,18 @@ logs/
 application-*.properties
 application-*.yml
 
-# Javadoc files (too large for Git)
+# Javadoc files (too large for Git - ~278MB total)
 javadoc/*.jar
 javadoc/*.zip
 
-# Lib files (too large for Git)
+# Lib files (too large for Git - ~283MB total, 257 files)
 lib/*.jar
+lib/**/*.jar
 
-# Source files (too large for Git)
+# Source files (too large for Git - ~2.6MB total)
 src/*.jar
+src/**/*.jar
+
+# HAPI FHIR specific large files
+javadoc/hapi-fhir-*-javadoc.jar
+src/hapi-fhir-*-sources.jar
