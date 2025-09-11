@@ -9,7 +9,7 @@ echo.
 
 REM Verificar que Java este instalado
 echo [1/8] Verificando Java...
-java -version >nul 2>&1
+java -version
 if %ERRORLEVEL% NEQ 0 (
     echo ERROR: Java no esta instalado o no esta en el PATH
     echo Por favor instale Java 17 o superior
@@ -20,7 +20,7 @@ echo ✅ Java encontrado
 
 REM Verificar que Maven este instalado
 echo [2/8] Verificando Maven...
-mvn -version >nul 2>&1
+mvn -version
 if %ERRORLEVEL% NEQ 0 (
     echo ERROR: Maven no esta instalado o no esta en el PATH
     echo Por favor instale Apache Maven

@@ -2,21 +2,26 @@
 
 ## 🚀 Instalación en 4 Pasos
 
-### Paso 1: Descargar y Extraer Distribución Oficial
+### Paso 1: Descargar y Extraer Distribución Oficial ⚠️ IMPORTANTE
 ```bash
 # 1. Descargar desde GitHub releases:
 # https://github.com/hapifhir/hapi-fhir/releases/download/v8.4.0/hapi-fhir-8.4.0-standard-distribution.zip
 
 # 2. Extraer manualmente el archivo ZIP a:
 # C:\wamp64\www\hapi\
+# ⚠️ NOTA: Esto reemplazará algunos archivos del proyecto actual
 
 # 3. La estructura final debe ser:
 # C:\wamp64\www\hapi\
-# ├── javadoc\
-# ├── lib\
-# ├── src\
-# ├── pom.xml
+# ├── javadoc\          (documentación JAR)
+# ├── lib\              (librerías JAR)
+# ├── src\              (código fuente de HAPI FHIR)
+# ├── pom.xml           (configuración Maven oficial)
 # └── otros archivos...
+
+# 4. Verificar que existe:
+# - src/main/java/ca/uhn/fhir/jpa/demo/BaseJpaRestfulServer.java
+# - target/ (después de compilar)
 ```
 
 ### Paso 2: Configurar y Compilar
