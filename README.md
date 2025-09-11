@@ -38,10 +38,13 @@
 
 ### Paso 2: Verificar Instalación
 ```bash
-# Opción A: Script automático de verificación
+# Opción A: Script automático de verificación (PowerShell - Recomendado)
+.\verify-installation.ps1
+
+# Opción B: Script automático de verificación (CMD/Batch)
 .\verify-installation.bat
 
-# Opción B: Verificación manual (solo distribución oficial)
+# Opción C: Verificación manual (solo distribución oficial)
 Test-Path "lib\"
 Test-Path "javadoc\"
 Test-Path "src\"
@@ -166,9 +169,10 @@ Una vez iniciado el servidor:
 
 | Script | Descripción |
 |--------|-------------|
-| `verify-installation.bat` | **Verificación completa** de requisitos y distribución oficial |
-| `setup-hapi-fhir.bat` | **Configuración y compilación** (CMD/Batch) |
+| `verify-installation.ps1` | **Verificación completa** (PowerShell - Recomendado) |
+| `verify-installation.bat` | **Verificación completa** (CMD/Batch) |
 | `setup-hapi-fhir.ps1` | **Configuración y compilación** (PowerShell - Recomendado) |
+| `setup-hapi-fhir.bat` | **Configuración y compilación** (CMD/Batch) |
 | `setup-mysql-config.bat` | Configuración automática de MySQL |
 | `start-hapi-fhir.bat` | Inicio del servidor HAPI FHIR |
 | `test-mysql.bat` | Prueba de conexión a MySQL |
