@@ -37,11 +37,14 @@
 ```
 
 ### Paso 2: Verificar Instalación
-```bash
-# Opción A: Script automático de verificación (PowerShell - Recomendado)
+```powershell
+# ⚠️ IMPORTANTE: En Windows 11, PowerShell es el shell predeterminado
+# Usa SIEMPRE los scripts .ps1 para mejor compatibilidad
+
+# Opción A: Script PowerShell (RECOMENDADO para Windows 11)
 .\verify-installation.ps1
 
-# Opción B: Script automático de verificación (CMD/Batch)
+# Opción B: Script Batch (solo si usas CMD tradicional)
 .\verify-installation.bat
 
 # Opción C: Verificación manual (solo distribución oficial)
@@ -79,16 +82,18 @@ Test-Path "src\"
 ```
 
 ### Paso 4: Configurar y Compilar
-```bash
-# Opción A: Script Batch (CMD)
-.\setup-hapi-fhir.bat
+```powershell
+# ⚠️ IMPORTANTE: En Windows 11, usa SIEMPRE los scripts .ps1
 
-# Opción B: Script PowerShell (Recomendado)
+# Opción A: Script PowerShell (RECOMENDADO para Windows 11)
 .\setup-hapi-fhir.ps1
+
+# Opción B: Script Batch (solo si usas CMD tradicional)
+.\setup-hapi-fhir.bat
 ```
 
 ### Paso 5: Verificar Compilación
-```bash
+```powershell
 # Verificar que el JAR se compiló correctamente
 Test-Path "target\hapi-fhir-server-1.0.0.jar"
 # Debe retornar: True
@@ -98,7 +103,7 @@ mvn clean package -DskipTests
 ```
 
 ### Paso 6: Ejecutar Servidor
-```bash
+```powershell
 # Opción A: Ejecutar JAR compilado (Recomendado para producción)
 cd C:\wamp64\www\hapi
 java -jar target\hapi-fhir-server-1.0.0.jar
@@ -109,10 +114,13 @@ mvn spring-boot:run
 ```
 
 ### Paso 7: Verificar Servidor
-```bash
+```powershell
 # Verificar que el servidor esté funcionando
 # Abrir navegador en: http://localhost:8080/health
 # Debe mostrar: {"status":"UP","service":"HAPI FHIR Server"}
+
+# O verificar desde PowerShell:
+curl http://localhost:8080/health
 ```
 
 ## 🔧 Mejoras del Sistema Incluidas
@@ -163,9 +171,30 @@ La distribución oficial de HAPI FHIR **NO incluye** estos archivos esenciales:
 
 ## ✅ Requisitos Previos
 
+- **Windows 11** (PowerShell 5.1+ como shell predeterminado)
 - **Java 17+** (verificado con Java 21.0.8)
 - **Apache Maven** (verificado con Maven 3.9.11)
 - **WAMP64** con MySQL (opcional, para persistencia)
+
+## ⚠️ **IMPORTANTE: Windows 11 y PowerShell**
+
+**En Windows 11, PowerShell es el shell predeterminado.** Para evitar problemas:
+
+### ✅ **USA SIEMPRE los scripts `.ps1`:**
+- `.\verify-installation.ps1` (NO el `.bat`)
+- `.\setup-hapi-fhir.ps1` (NO el `.bat`)
+
+### ❌ **Evita los scripts `.bat` en PowerShell:**
+- Se pueden detener o fallar
+- No manejan bien la redirección de salida
+- Sintaxis de CMD, no PowerShell
+
+### 💡 **Si prefieres CMD:**
+```cmd
+# Abre CMD tradicional y ejecuta:
+cmd /c verify-installation.bat
+cmd /c setup-hapi-fhir.bat
+```
 
 ## 🌐 URLs del Servidor
 
@@ -178,15 +207,15 @@ Una vez iniciado el servidor:
 
 ## 📋 Scripts Incluidos
 
-| Script | Descripción |
-|--------|-------------|
-| `verify-installation.ps1` | **Verificación completa** (PowerShell - Recomendado) |
-| `verify-installation.bat` | **Verificación completa** (CMD/Batch) |
-| `setup-hapi-fhir.ps1` | **Configuración y compilación** (PowerShell - Recomendado) |
-| `setup-hapi-fhir.bat` | **Configuración y compilación** (CMD/Batch) |
-| `setup-mysql-config.bat` | Configuración automática de MySQL |
-| `start-hapi-fhir.bat` | Inicio del servidor HAPI FHIR |
-| `test-mysql.bat` | Prueba de conexión a MySQL |
+| Script | Descripción | Recomendado para Windows 11 |
+|--------|-------------|------------------------------|
+| `verify-installation.ps1` | **Verificación completa** | ✅ **SÍ** (PowerShell) |
+| `setup-hapi-fhir.ps1` | **Configuración y compilación** | ✅ **SÍ** (PowerShell) |
+| `verify-installation.bat` | **Verificación completa** | ❌ NO (solo CMD tradicional) |
+| `setup-hapi-fhir.bat` | **Configuración y compilación** | ❌ NO (solo CMD tradicional) |
+| `setup-mysql-config.bat` | Configuración automática de MySQL | ⚠️ Cualquiera |
+| `start-hapi-fhir.bat` | Inicio del servidor HAPI FHIR | ⚠️ Cualquiera |
+| `test-mysql.bat` | Prueba de conexión a MySQL | ⚠️ Cualquiera |
 
 ## 🔧 Configuración
 
