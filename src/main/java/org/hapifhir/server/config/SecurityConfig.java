@@ -24,9 +24,9 @@ public class SecurityConfig {
                 // Todas las demás rutas requieren autenticación
                 .anyRequest().authenticated()
             )
-            .httpBasic().and()
-            .csrf().disable()
-            .headers().frameOptions().disable(); // Necesario para H2 Console
+            .httpBasic(httpBasic -> {}) // Sintaxis moderna de Spring Security 6.x
+            .csrf(csrf -> csrf.disable()) // Sintaxis moderna
+            .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.disable())); // Sintaxis moderna para H2 Console
 
         return http.build();
     }
