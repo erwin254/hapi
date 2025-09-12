@@ -21,6 +21,8 @@ public class SecurityConfig {
                 .requestMatchers("/", "/health", "/actuator/health").permitAll()
                 // Permitir acceso a H2 Console para desarrollo
                 .requestMatchers("/h2-console/**").permitAll()
+                // Permitir acceso público a endpoints FHIR
+                .requestMatchers("/fhir/**").permitAll()
                 // Todas las demás rutas requieren autenticación
                 .anyRequest().authenticated()
             )
