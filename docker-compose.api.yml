@@ -1,0 +1,31 @@
+# Motor FHIR en producción -> https://api.fhirchile.cl
+# Cloudflare Tunnel -> Caddy (web_default) -> fhirchile-api:8080
+# Los datos quedan en ./data (H2 en archivo), así sobreviven a un reinicio.
+services:
+  api:
+    build: .
+    image: fhirchile-hapi:local
+    container_name: fhirchile-api
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:h2:file:/data/hapidb;DB_CLOSE_ON_EXIT=FALSE"
+      SPRING_DATASOURCE_USERNAME: sa
+      SPRING_DATASOURCE_PASSWORD: ""
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_H2_CONSOLE_ENABLED: "false"
+      SPRING_JPA_SHOW_SQL: "false"
+      TZ: America/Santiago
+    volumes:
+      - ./data:/data
+    networks: [web]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+networks:
+  web:
+    name: web_default
+    external: true
